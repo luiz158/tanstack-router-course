@@ -5,6 +5,7 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  Link,
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router";
@@ -12,8 +13,16 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 
 const rootRoute = createRootRoute({
   component: () => (
-    <div className="bg-green-500 p-2">
+    <div className="bg-blue-950 p-2">
       <h1 className="text-2xl font-bold">Root Route</h1>
+      <div className="p-2 flex gap-2 mb-4 bg-teal-600">
+        <Link to="/" className="[&.active]:font-bold">
+          Home
+        </Link>
+        <Link className="[&.active]:font-bold" to="/about">
+          About
+        </Link>
+      </div>
       <Outlet />
       <TanStackRouterDevtools position="top-right" />
     </div>
@@ -47,6 +56,12 @@ const aboutRoute = createRoute({
 const routeTree = rootRoute.addChildren([indexRoute, aboutRoute]);
 
 const router = createRouter({ routeTree });
+
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: typeof router;
+  }
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
