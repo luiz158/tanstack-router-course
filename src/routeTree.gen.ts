@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SettingsLayoutRouteImport } from './routes/_settingsLayout'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PostsIndexRouteImport } from './routes/posts.index'
+import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
 import { Route as SettingsLayoutSettingsRouteImport } from './routes/_settingsLayout.settings'
+import { Route as PostsPostIdEditRouteImport } from './routes/posts_.$postId.edit'
 import { Route as SettingsLayoutSettingsPasswordRouteImport } from './routes/_settingsLayout.settings_.password'
 import { Route as SettingsLayoutSettingsProfileRouteImport } from './routes/_settingsLayout.settings.profile'
 import { Route as SettingsLayoutSettingsPaymentRouteImport } from './routes/_settingsLayout.settings.payment'
@@ -31,10 +34,25 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PostsIndexRoute = PostsIndexRouteImport.update({
+  id: '/posts/',
+  path: '/posts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsPostIdRoute = PostsPostIdRouteImport.update({
+  id: '/posts/$postId',
+  path: '/posts/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsLayoutSettingsRoute = SettingsLayoutSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => SettingsLayoutRoute,
+} as any)
+const PostsPostIdEditRoute = PostsPostIdEditRouteImport.update({
+  id: '/posts_/$postId/edit',
+  path: '/posts/$postId/edit',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsLayoutSettingsPasswordRoute =
   SettingsLayoutSettingsPasswordRouteImport.update({
@@ -59,17 +77,23 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
+  '/posts/$postId': typeof PostsPostIdRoute
+  '/posts': typeof PostsIndexRoute
   '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
+  '/posts/$postId/edit': typeof PostsPostIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
+  '/posts/$postId': typeof PostsPostIdRoute
+  '/posts': typeof PostsIndexRoute
   '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
+  '/posts/$postId/edit': typeof PostsPostIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,9 +101,12 @@ export interface FileRoutesById {
   '/_settingsLayout': typeof SettingsLayoutRouteWithChildren
   '/about': typeof AboutRoute
   '/_settingsLayout/settings': typeof SettingsLayoutSettingsRouteWithChildren
+  '/posts/$postId': typeof PostsPostIdRoute
+  '/posts/': typeof PostsIndexRoute
   '/_settingsLayout/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/_settingsLayout/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/_settingsLayout/settings_/password': typeof SettingsLayoutSettingsPasswordRoute
+  '/posts_/$postId/edit': typeof PostsPostIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -87,32 +114,44 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/settings'
+    | '/posts/$postId'
+    | '/posts'
     | '/settings/payment'
     | '/settings/profile'
     | '/settings/password'
+    | '/posts/$postId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/settings'
+    | '/posts/$postId'
+    | '/posts'
     | '/settings/payment'
     | '/settings/profile'
     | '/settings/password'
+    | '/posts/$postId/edit'
   id:
     | '__root__'
     | '/'
     | '/_settingsLayout'
     | '/about'
     | '/_settingsLayout/settings'
+    | '/posts/$postId'
+    | '/posts/'
     | '/_settingsLayout/settings/payment'
     | '/_settingsLayout/settings/profile'
     | '/_settingsLayout/settings_/password'
+    | '/posts_/$postId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SettingsLayoutRoute: typeof SettingsLayoutRouteWithChildren
   AboutRoute: typeof AboutRoute
+  PostsPostIdRoute: typeof PostsPostIdRoute
+  PostsIndexRoute: typeof PostsIndexRoute
+  PostsPostIdEditRoute: typeof PostsPostIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -138,12 +177,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/posts/': {
+      id: '/posts/'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof PostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts/$postId': {
+      id: '/posts/$postId'
+      path: '/posts/$postId'
+      fullPath: '/posts/$postId'
+      preLoaderRoute: typeof PostsPostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_settingsLayout/settings': {
       id: '/_settingsLayout/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsLayoutSettingsRouteImport
       parentRoute: typeof SettingsLayoutRoute
+    }
+    '/posts_/$postId/edit': {
+      id: '/posts_/$postId/edit'
+      path: '/posts/$postId/edit'
+      fullPath: '/posts/$postId/edit'
+      preLoaderRoute: typeof PostsPostIdEditRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_settingsLayout/settings_/password': {
       id: '/_settingsLayout/settings_/password'
@@ -203,6 +263,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SettingsLayoutRoute: SettingsLayoutRouteWithChildren,
   AboutRoute: AboutRoute,
+  PostsPostIdRoute: PostsPostIdRoute,
+  PostsIndexRoute: PostsIndexRoute,
+  PostsPostIdEditRoute: PostsPostIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
