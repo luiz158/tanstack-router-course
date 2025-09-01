@@ -16,6 +16,7 @@ import { Route as PostsIndexRouteImport } from './routes/posts.index'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
 import { Route as SettingsLayoutSettingsRouteImport } from './routes/_settingsLayout.settings'
 import { Route as PostsPostIdEditRouteImport } from './routes/posts_.$postId.edit'
+import { Route as FileFileChar123fileIdChar125Char123Char125DottxtRouteImport } from './routes/file.file-{$fileId}.{$}[.]txt'
 import { Route as SettingsLayoutSettingsPasswordRouteImport } from './routes/_settingsLayout.settings_.password'
 import { Route as SettingsLayoutSettingsProfileRouteImport } from './routes/_settingsLayout.settings.profile'
 import { Route as SettingsLayoutSettingsPaymentRouteImport } from './routes/_settingsLayout.settings.payment'
@@ -54,6 +55,12 @@ const PostsPostIdEditRoute = PostsPostIdEditRouteImport.update({
   path: '/posts/$postId/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FileFileChar123fileIdChar125Char123Char125DottxtRoute =
+  FileFileChar123fileIdChar125Char123Char125DottxtRouteImport.update({
+    id: '/file/file-{$fileId}/{$}.txt',
+    path: '/file/file-{$fileId}/{$}.txt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SettingsLayoutSettingsPasswordRoute =
   SettingsLayoutSettingsPasswordRouteImport.update({
     id: '/settings_/password',
@@ -82,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
+  '/file/file-{$fileId}/{$}.txt': typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   '/posts/$postId/edit': typeof PostsPostIdEditRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +101,7 @@ export interface FileRoutesByTo {
   '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
+  '/file/file-{$fileId}/{$}.txt': typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   '/posts/$postId/edit': typeof PostsPostIdEditRoute
 }
 export interface FileRoutesById {
@@ -106,6 +115,7 @@ export interface FileRoutesById {
   '/_settingsLayout/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/_settingsLayout/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/_settingsLayout/settings_/password': typeof SettingsLayoutSettingsPasswordRoute
+  '/file/file-{$fileId}/{$}.txt': typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   '/posts_/$postId/edit': typeof PostsPostIdEditRoute
 }
 export interface FileRouteTypes {
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/settings/payment'
     | '/settings/profile'
     | '/settings/password'
+    | '/file/file-{$fileId}/{$}.txt'
     | '/posts/$postId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/settings/payment'
     | '/settings/profile'
     | '/settings/password'
+    | '/file/file-{$fileId}/{$}.txt'
     | '/posts/$postId/edit'
   id:
     | '__root__'
@@ -142,6 +154,7 @@ export interface FileRouteTypes {
     | '/_settingsLayout/settings/payment'
     | '/_settingsLayout/settings/profile'
     | '/_settingsLayout/settings_/password'
+    | '/file/file-{$fileId}/{$}.txt'
     | '/posts_/$postId/edit'
   fileRoutesById: FileRoutesById
 }
@@ -151,6 +164,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
   PostsIndexRoute: typeof PostsIndexRoute
+  FileFileChar123fileIdChar125Char123Char125DottxtRoute: typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   PostsPostIdEditRoute: typeof PostsPostIdEditRoute
 }
 
@@ -203,6 +217,13 @@ declare module '@tanstack/react-router' {
       path: '/posts/$postId/edit'
       fullPath: '/posts/$postId/edit'
       preLoaderRoute: typeof PostsPostIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/file/file-{$fileId}/{$}.txt': {
+      id: '/file/file-{$fileId}/{$}.txt'
+      path: '/file/file-{$fileId}/{$}.txt'
+      fullPath: '/file/file-{$fileId}/{$}.txt'
+      preLoaderRoute: typeof FileFileChar123fileIdChar125Char123Char125DottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_settingsLayout/settings_/password': {
@@ -265,6 +286,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   PostsIndexRoute: PostsIndexRoute,
+  FileFileChar123fileIdChar125Char123Char125DottxtRoute:
+    FileFileChar123fileIdChar125Char123Char125DottxtRoute,
   PostsPostIdEditRoute: PostsPostIdEditRoute,
 }
 export const routeTree = rootRouteImport
