@@ -20,6 +20,7 @@ import { Route as FileFileChar123fileIdChar125Char123Char125DottxtRouteImport } 
 import { Route as SettingsLayoutSettingsPasswordRouteImport } from './routes/_settingsLayout.settings_.password'
 import { Route as SettingsLayoutSettingsProfileRouteImport } from './routes/_settingsLayout.settings.profile'
 import { Route as SettingsLayoutSettingsPaymentRouteImport } from './routes/_settingsLayout.settings.payment'
+import { Route as Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125RouteImport } from './routes/{-$locale}.archive.{-$year}.{-$month}.{-$day}'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
@@ -79,6 +80,14 @@ const SettingsLayoutSettingsPaymentRoute =
     path: '/payment',
     getParentRoute: () => SettingsLayoutSettingsRoute,
   } as any)
+const Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route =
+  Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125RouteImport.update(
+    {
+      id: '/{-$locale}/archive/{-$year}/{-$month}/{-$day}',
+      path: '/{-$locale}/archive/{-$year}/{-$month}/{-$day}',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -91,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
   '/file/file-{$fileId}/{$}.txt': typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   '/posts/$postId/edit': typeof PostsPostIdEditRoute
+  '/{-$locale}/archive/{-$year}/{-$month}/{-$day}': typeof Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -103,6 +113,7 @@ export interface FileRoutesByTo {
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
   '/file/file-{$fileId}/{$}.txt': typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   '/posts/$postId/edit': typeof PostsPostIdEditRoute
+  '/{-$locale}/archive/{-$year}/{-$month}/{-$day}': typeof Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -117,6 +128,7 @@ export interface FileRoutesById {
   '/_settingsLayout/settings_/password': typeof SettingsLayoutSettingsPasswordRoute
   '/file/file-{$fileId}/{$}.txt': typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   '/posts_/$postId/edit': typeof PostsPostIdEditRoute
+  '/{-$locale}/archive/{-$year}/{-$month}/{-$day}': typeof Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +143,7 @@ export interface FileRouteTypes {
     | '/settings/password'
     | '/file/file-{$fileId}/{$}.txt'
     | '/posts/$postId/edit'
+    | '/{-$locale}/archive/{-$year}/{-$month}/{-$day}'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -143,6 +156,7 @@ export interface FileRouteTypes {
     | '/settings/password'
     | '/file/file-{$fileId}/{$}.txt'
     | '/posts/$postId/edit'
+    | '/{-$locale}/archive/{-$year}/{-$month}/{-$day}'
   id:
     | '__root__'
     | '/'
@@ -156,6 +170,7 @@ export interface FileRouteTypes {
     | '/_settingsLayout/settings_/password'
     | '/file/file-{$fileId}/{$}.txt'
     | '/posts_/$postId/edit'
+    | '/{-$locale}/archive/{-$year}/{-$month}/{-$day}'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -166,6 +181,7 @@ export interface RootRouteChildren {
   PostsIndexRoute: typeof PostsIndexRoute
   FileFileChar123fileIdChar125Char123Char125DottxtRoute: typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   PostsPostIdEditRoute: typeof PostsPostIdEditRoute
+  Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route: typeof Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route
 }
 
 declare module '@tanstack/react-router' {
@@ -247,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsLayoutSettingsPaymentRouteImport
       parentRoute: typeof SettingsLayoutSettingsRoute
     }
+    '/{-$locale}/archive/{-$year}/{-$month}/{-$day}': {
+      id: '/{-$locale}/archive/{-$year}/{-$month}/{-$day}'
+      path: '/{-$locale}/archive/{-$year}/{-$month}/{-$day}'
+      fullPath: '/{-$locale}/archive/{-$year}/{-$month}/{-$day}'
+      preLoaderRoute: typeof Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -289,6 +312,8 @@ const rootRouteChildren: RootRouteChildren = {
   FileFileChar123fileIdChar125Char123Char125DottxtRoute:
     FileFileChar123fileIdChar125Char123Char125DottxtRoute,
   PostsPostIdEditRoute: PostsPostIdEditRoute,
+  Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route:
+    Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
