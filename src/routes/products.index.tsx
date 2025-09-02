@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { zodValidator } from "@tanstack/zod-adapter";
+import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import z from "zod";
 
 const productSearchParamsSchema = z.object({
-  sort_by: z.enum(["newest", "oldest", "price"]),
+  sort_by: fallback(z.enum(["newest", "oldest", "price"]), "newest").default(
+    "newest"
+  ),
   product_type: z.enum(["shoes", "t-shirts"]).default("shoes"),
   pagination: z
     .object({
@@ -18,6 +20,7 @@ const productSearchParamsSchema = z.object({
 export const Route = createFileRoute("/products/")({
   component: RouteComponent,
   validateSearch: zodValidator(productSearchParamsSchema),
+  errorComponent: () => <p>Error.</p>,
 });
 
 function RouteComponent() {
