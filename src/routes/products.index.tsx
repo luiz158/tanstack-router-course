@@ -1,12 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { zodValidator } from "@tanstack/zod-adapter";
+import z from "zod";
+
+const productSearchParamsSchema = z.object({
+  sort_by: z.enum(["newest", "oldest", "price"]),
+  product_type: z.enum(["shoes", "t-shirts"]).default("shoes"),
+  pagination: z
+    .object({
+      page: z.number().default(1),
+      pageSize: z.number().default(10),
+    })
+    .default({}),
+  colors: z.array(z.enum(["red", "blue", "green"])).optional(),
+  sale: z.boolean().default(true),
+});
 
 export const Route = createFileRoute("/products/")({
   component: RouteComponent,
-  validateSearch: (search: Record<string, unknown>) => {
-    return {
-      sort_by: (search.sort_by as string) || "",
-    };
-  },
+  validateSearch: zodValidator(productSearchParamsSchema),
 });
 
 function RouteComponent() {

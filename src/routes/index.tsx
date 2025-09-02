@@ -22,11 +22,11 @@ function RouteComponent() {
         to="/products"
         search={{
           sort_by: "price",
-          // product_type: ["shoes", "t-shirts"],
-          // pagination: {
-          //   page: 1,
-          //   pageSize: 10,
-          // },
+          product_type: "shoes",
+          pagination: {
+            page: 1,
+            pageSize: 10,
+          },
           // colors: ["red", "blue"],
           // sale: true,
         }}
