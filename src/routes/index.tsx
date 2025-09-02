@@ -17,6 +17,22 @@ function RouteComponent() {
       >
         Go to Archive
       </Link>
+      <br />
+      <Link
+        to="/products"
+        search={{
+          sort_by: "price",
+          // product_type: ["shoes", "t-shirts"],
+          // pagination: {
+          //   page: 1,
+          //   pageSize: 10,
+          // },
+          // colors: ["red", "blue"],
+          // sale: true,
+        }}
+      >
+        Products with Filters
+      </Link>
     </div>
   );
 }

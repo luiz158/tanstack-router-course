@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SettingsLayoutRouteImport } from './routes/_settingsLayout'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
 import { Route as SettingsLayoutSettingsRouteImport } from './routes/_settingsLayout.settings'
@@ -34,6 +35,11 @@ const SettingsLayoutRoute = SettingsLayoutRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostsIndexRoute = PostsIndexRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts': typeof PostsIndexRoute
+  '/products': typeof ProductsIndexRoute
   '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts': typeof PostsIndexRoute
+  '/products': typeof ProductsIndexRoute
   '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/settings/password': typeof SettingsLayoutSettingsPasswordRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/_settingsLayout/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts/': typeof PostsIndexRoute
+  '/products/': typeof ProductsIndexRoute
   '/_settingsLayout/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
   '/_settingsLayout/settings/profile': typeof SettingsLayoutSettingsProfileRoute
   '/_settingsLayout/settings_/password': typeof SettingsLayoutSettingsPasswordRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/posts/$postId'
     | '/posts'
+    | '/products'
     | '/settings/payment'
     | '/settings/profile'
     | '/settings/password'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/posts/$postId'
     | '/posts'
+    | '/products'
     | '/settings/payment'
     | '/settings/profile'
     | '/settings/password'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/_settingsLayout/settings'
     | '/posts/$postId'
     | '/posts/'
+    | '/products/'
     | '/_settingsLayout/settings/payment'
     | '/_settingsLayout/settings/profile'
     | '/_settingsLayout/settings_/password'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
   PostsIndexRoute: typeof PostsIndexRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
   FileFileChar123fileIdChar125Char123Char125DottxtRoute: typeof FileFileChar123fileIdChar125Char123Char125DottxtRoute
   PostsPostIdEditRoute: typeof PostsPostIdEditRoute
   Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route: typeof Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125Route
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/posts/': {
@@ -309,6 +329,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   PostsIndexRoute: PostsIndexRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
   FileFileChar123fileIdChar125Char123Char125DottxtRoute:
     FileFileChar123fileIdChar125Char123Char125DottxtRoute,
   PostsPostIdEditRoute: PostsPostIdEditRoute,
