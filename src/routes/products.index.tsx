@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import z from "zod";
 
@@ -26,5 +26,22 @@ export const Route = createFileRoute("/products/")({
 function RouteComponent() {
   const search = Route.useSearch();
   console.log(search);
-  return <div>Hello "/products/"!</div>;
+  return (
+    <div>
+      Hello "/products/"!
+      <br />
+      <Link
+        to="."
+        search={(prev) => ({
+          ...prev,
+          pagination: {
+            ...prev.pagination,
+            page: (prev.pagination?.page || 1) + 1,
+          },
+        })}
+      >
+        Go to Next Page
+      </Link>
+    </div>
+  );
 }
