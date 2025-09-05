@@ -1,14 +1,37 @@
-import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
+import {
+  Link,
+  Outlet,
+  createRootRouteWithContext,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 
-export const Route = createRootRoute({
+interface User {
+  id: string;
+  name: string;
+}
+
+interface RootRouteContext {
+  user: User | null;
+}
+
+export const Route = createRootRouteWithContext<RootRouteContext>()({
   component: RootComponent,
 });
 
 function RootComponent() {
+  const { user } = Route.useRouteContext();
   return (
     <div className="bg-blue-950 p-2">
       <h1 className="text-2xl font-bold">Root Route</h1>
+      {user ? (
+        <div className="mb-4">
+          <h2 className="text-xl font-bold">Welcome, {user.name}!</h2>
+        </div>
+      ) : (
+        <div className="mb-4">
+          <h2 className="text-xl font-bold">Welcome, Guest!</h2>
+        </div>
+      )}
       <div className="p-2 flex gap-2 mb-4 bg-teal-600 border-2">
         <Link to="/" className="[&.active]:font-bold">
           Home
