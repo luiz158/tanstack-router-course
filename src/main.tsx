@@ -1,13 +1,17 @@
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import type { User } from "./types";
+import { flushSync } from "react-dom";
 
 const router = createRouter({
   routeTree,
   context: {
-    user: { id: "34", name: "Test" },
+    user: null,
+    login: () => {},
+    logout: () => {},
   },
 });
 
@@ -17,8 +21,25 @@ declare module "@tanstack/react-router" {
   }
 }
 
+function App() {
+  const [user, setUser] = useState<User | null>(null);
+  async function login(user: User) {
+    flushSync(() => {
+      setUser(user);
+    });
+    router.invalidate();
+  }
+  function logout() {
+    flushSync(() => {
+      setUser(null);
+    });
+    router.invalidate();
+  }
+  return <RouterProvider router={router} context={{ user, login, logout }} />;
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <App />
   </StrictMode>
 );
