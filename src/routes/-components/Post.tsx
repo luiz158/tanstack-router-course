@@ -1,12 +1,27 @@
 import { getRouteApi } from "@tanstack/react-router";
 
 export default function Post() {
-  const { useParams } = getRouteApi("/posts/$postId");
+  const { useParams, useLoaderData } = getRouteApi("/posts/$postId");
   const { postId } = useParams();
+  const { post, comments } = useLoaderData();
   return (
     <div>
-      Hello "/posts/$postId"!
-      <br /> Post ID: {postId}
+      <h1 className="text-3xl font-bold mb-6">{post.title}</h1>
+      <p>{post.body}</p>
+      <div className="border-2 p-4 mt-4">
+        <h2 className="text-xl font-bold mb-2">Comments</h2>
+        <ul>
+          {comments.comments.map((comment) => (
+            <li key={comment.id} className="bg-purple-800 border-1 p-2 mb-2">
+              {comment.body}
+              <br />
+              <span className="text-sm text-gray-200">
+                - {comment.user.username}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -9,6 +9,10 @@ type PostComment = {
   body: string;
   postId: number;
   userId: number;
+  user: {
+    id: number;
+    username: string;
+  };
 };
 
 type PostsResponse = {
