@@ -8,13 +8,12 @@ export const Route = createFileRoute("/posts/$postId")({
   pendingMs: 0,
   pendingMinMs: 500,
   loader: async ({ params }) => {
-    const [post, comments] = await Promise.all([
-      getPost(+params.postId),
-      getPostComments(+params.postId),
-    ]);
+    const commentsPromise = getPostComments(+params.postId);
+    const post = await getPost(+params.postId);
+
     return {
       post,
-      comments,
+      commentsPromise,
     };
   },
 });
