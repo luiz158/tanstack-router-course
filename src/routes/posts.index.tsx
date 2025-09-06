@@ -1,16 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getPosts } from "../data/posts";
+import z from "zod";
+import { zodValidator } from "@tanstack/zod-adapter";
+
+const postsSearchParamsSchema = z.object({
+  page: z.number().optional(),
+});
 
 export const Route = createFileRoute("/posts/")({
   component: RouteComponent,
+  validateSearch: zodValidator(postsSearchParamsSchema),
   beforeLoad: () => {
     return {
       getPosts: getPosts,
     };
   },
-  loader: async ({ context }) => {
+  loaderDeps: ({ search }) => ({ page: search.page }),
+  loader: async ({ context, deps }) => {
     const { getPosts } = context;
-    const posts = await getPosts();
+    const posts = await getPosts(deps.page);
     return {
       posts: posts.posts,
     };
@@ -29,24 +37,17 @@ function RouteComponent() {
             params={{ postId: String(post.id) }}
             className="underline font-bold text-lg"
           >
-            {post.title}
+            {post.id}- {post.title}
           </Link>
         </div>
       ))}
       <br />
       <Link
-        to="/posts/$postId"
-        params={{
-          postId: "434",
-        }}
+        from={Route.fullPath}
+        to="."
+        search={(prev) => ({ page: (prev.page || 1) + 1 })}
       >
-        Go to Post
-      </Link>
-      <Link
-        to="/posts/$postId"
-        params={(prev) => ({ ...prev, postId: "34435" })}
-      >
-        Go to Post
+        Go to Next Page
       </Link>
     </div>
   );

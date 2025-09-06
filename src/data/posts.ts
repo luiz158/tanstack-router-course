@@ -26,7 +26,7 @@ type PostCommentsResponse = {
 
 export async function getPosts(page = 1) {
   const res = await fetch(
-    `https://dummyjson.com/posts?limit=10&skip=${page * 10}`
+    `https://dummyjson.com/posts?limit=10&skip=${(page - 1) * 10}`
   );
   if (res.ok) {
     return (await res.json()) as PostsResponse;
