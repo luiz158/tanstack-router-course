@@ -14,6 +14,7 @@ interface RootRouteContext {
 
 export const Route = createRootRouteWithContext<RootRouteContext>()({
   component: RootComponent,
+  notFoundComponent: () => <div>Root Not Found.</div>,
 });
 
 function RootComponent() {

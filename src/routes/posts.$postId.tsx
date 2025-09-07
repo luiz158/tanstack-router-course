@@ -14,6 +14,7 @@ export const Route = createFileRoute("/posts/$postId")({
   onCatch: (error) => {
     console.error("onCatch", error);
   },
+  notFoundComponent: () => <div>Post Not Found</div>,
   errorComponent: ({ error, reset }) => {
     const router = useRouter();
     return (

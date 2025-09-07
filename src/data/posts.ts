@@ -1,3 +1,5 @@
+import { notFound } from "@tanstack/react-router";
+
 type Post = {
   id: number;
   title: string;
@@ -43,6 +45,9 @@ export async function getPost(id: number) {
   if (res.ok) {
     return (await res.json()) as Post;
   } else {
+    if (res.status === 404) {
+      throw notFound();
+    }
     throw new Error("Failed to fetch post");
   }
 }
