@@ -45,6 +45,5 @@ export const Route = createFileRoute("/posts/$postId")({
 });
 
 function RouteComponent() {
-  return;
-  <Post />;
+  return <Post />;
 }
