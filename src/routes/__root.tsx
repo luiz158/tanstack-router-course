@@ -35,6 +35,7 @@ function RootComponent() {
           </button>
         </div>
       )}
+
       <div className="p-2 flex gap-2 mb-4 bg-teal-600 border-2">
         <Link to="/" className="[&.active]:font-bold">
           Home
