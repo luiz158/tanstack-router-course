@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RandomWordRouteImport } from './routes/random-word'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SettingsLayoutRouteImport } from './routes/_settingsLayout'
 import { Route as IndexRouteImport } from './routes/index'
@@ -23,6 +24,11 @@ import { Route as SettingsLayoutSettingsProfileRouteImport } from './routes/_set
 import { Route as SettingsLayoutSettingsPaymentRouteImport } from './routes/_settingsLayout.settings.payment'
 import { Route as Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125RouteImport } from './routes/{-$locale}.archive.{-$year}.{-$month}.{-$day}'
 
+const RandomWordRoute = RandomWordRouteImport.update({
+  id: '/random-word',
+  path: '/random-word',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -98,6 +104,7 @@ const Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123Day
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/random-word': typeof RandomWordRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts': typeof PostsIndexRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/random-word': typeof RandomWordRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts': typeof PostsIndexRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_settingsLayout': typeof SettingsLayoutRouteWithChildren
   '/about': typeof AboutRoute
+  '/random-word': typeof RandomWordRoute
   '/_settingsLayout/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts/': typeof PostsIndexRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/random-word'
     | '/settings'
     | '/posts/$postId'
     | '/posts'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/random-word'
     | '/settings'
     | '/posts/$postId'
     | '/posts'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_settingsLayout'
     | '/about'
+    | '/random-word'
     | '/_settingsLayout/settings'
     | '/posts/$postId'
     | '/posts/'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SettingsLayoutRoute: typeof SettingsLayoutRouteWithChildren
   AboutRoute: typeof AboutRoute
+  RandomWordRoute: typeof RandomWordRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
   PostsIndexRoute: typeof PostsIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
@@ -199,6 +212,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/random-word': {
+      id: '/random-word'
+      path: '/random-word'
+      fullPath: '/random-word'
+      preLoaderRoute: typeof RandomWordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -327,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SettingsLayoutRoute: SettingsLayoutRouteWithChildren,
   AboutRoute: AboutRoute,
+  RandomWordRoute: RandomWordRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   PostsIndexRoute: PostsIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,

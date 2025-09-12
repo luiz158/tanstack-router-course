@@ -43,6 +43,9 @@ function RootComponent() {
         <Link className="[&.active]:font-bold" to="/about">
           About
         </Link>
+        <Link to="/random-word" className="[&.active]:font-bold">
+          Random Word
+        </Link>
       </div>
       <Outlet />
       <TanStackRouterDevtools position="top-right" />

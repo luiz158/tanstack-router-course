@@ -34,6 +34,7 @@ export const Route = createFileRoute("/posts/$postId")({
   pendingMs: 0,
   pendingMinMs: 500,
   loader: async ({ params }) => {
+    await new Promise((r) => setTimeout(r, 3000));
     const commentsPromise = getPostComments(+params.postId);
     const post = await getPost(+params.postId);
 
