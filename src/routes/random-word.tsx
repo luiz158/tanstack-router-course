@@ -11,12 +11,17 @@ type LangType = z.infer<typeof randomWordSearchParamsSchema>["lang"];
 export const Route = createFileRoute("/random-word")({
   component: RouteComponent,
   validateSearch: zodValidator(randomWordSearchParamsSchema),
+  preloadStaleTime: 5_000,
+  staleTime: 30_000,
+  // shouldReload: ({context, params, deps, route}) => {
+
+  // },
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: async ({ deps }) => {
-    await new Promise((r) => setTimeout(r, 1000));
     const res = await fetch(
       `https://random-words-api.kushcreates.com/api?words=1&language=${deps.lang || "en"}`
     );
+    await new Promise((r) => setTimeout(r, 1000));
     const resJSON = await res.json();
     return { word: resJSON[0]?.word };
   },

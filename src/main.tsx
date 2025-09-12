@@ -10,7 +10,7 @@ const router = createRouter({
   routeTree,
   notFoundMode: "fuzzy",
   defaultPreload: "intent",
-  defaultPreloadDelay: 1000,
+  // defaultPreloadDelay: 1000,
   defaultNotFoundComponent: () => <div>Default Not Found</div>,
   context: {
     user: null,
