@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RandomWordRouteImport } from './routes/random-word'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SettingsLayoutRouteImport } from './routes/_settingsLayout'
 import { Route as IndexRouteImport } from './routes/index'
@@ -27,6 +28,11 @@ import { Route as Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar1
 const RandomWordRoute = RandomWordRouteImport.update({
   id: '/random-word',
   path: '/random-word',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -104,6 +110,7 @@ const Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123Day
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
   '/random-word': typeof RandomWordRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
   '/random-word': typeof RandomWordRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_settingsLayout': typeof SettingsLayoutRouteWithChildren
   '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
   '/random-word': typeof RandomWordRoute
   '/_settingsLayout/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/login'
     | '/random-word'
     | '/settings'
     | '/posts/$postId'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/login'
     | '/random-word'
     | '/settings'
     | '/posts/$postId'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_settingsLayout'
     | '/about'
+    | '/login'
     | '/random-word'
     | '/_settingsLayout/settings'
     | '/posts/$postId'
@@ -201,6 +213,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SettingsLayoutRoute: typeof SettingsLayoutRouteWithChildren
   AboutRoute: typeof AboutRoute
+  LoginRoute: typeof LoginRoute
   RandomWordRoute: typeof RandomWordRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
   PostsIndexRoute: typeof PostsIndexRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       path: '/random-word'
       fullPath: '/random-word'
       preLoaderRoute: typeof RandomWordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -347,6 +367,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SettingsLayoutRoute: SettingsLayoutRouteWithChildren,
   AboutRoute: AboutRoute,
+  LoginRoute: LoginRoute,
   RandomWordRoute: RandomWordRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   PostsIndexRoute: PostsIndexRoute,
