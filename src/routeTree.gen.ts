@@ -9,15 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RandomWordRouteImport } from './routes/random-word'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as SettingsLayoutRouteImport } from './routes/_settingsLayout'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
 import { Route as SettingsLayoutSettingsRouteImport } from './routes/_settingsLayout.settings'
+import { Route as AuthenticatedRandomWordRouteImport } from './routes/_authenticated.random-word'
+import { Route as AuthenticatedAboutRouteImport } from './routes/_authenticated.about'
 import { Route as PostsPostIdEditRouteImport } from './routes/posts_.$postId.edit'
 import { Route as FileFileChar123fileIdChar125Char123Char125DottxtRouteImport } from './routes/file.file-{$fileId}.{$}[.]txt'
 import { Route as SettingsLayoutSettingsPasswordRouteImport } from './routes/_settingsLayout.settings_.password'
@@ -25,23 +26,17 @@ import { Route as SettingsLayoutSettingsProfileRouteImport } from './routes/_set
 import { Route as SettingsLayoutSettingsPaymentRouteImport } from './routes/_settingsLayout.settings.payment'
 import { Route as Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123DayChar125RouteImport } from './routes/{-$locale}.archive.{-$year}.{-$month}.{-$day}'
 
-const RandomWordRoute = RandomWordRouteImport.update({
-  id: '/random-word',
-  path: '/random-word',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SettingsLayoutRoute = SettingsLayoutRouteImport.update({
   id: '/_settingsLayout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -68,6 +63,16 @@ const SettingsLayoutSettingsRoute = SettingsLayoutSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => SettingsLayoutRoute,
+} as any)
+const AuthenticatedRandomWordRoute = AuthenticatedRandomWordRouteImport.update({
+  id: '/random-word',
+  path: '/random-word',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAboutRoute = AuthenticatedAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const PostsPostIdEditRoute = PostsPostIdEditRouteImport.update({
   id: '/posts_/$postId/edit',
@@ -109,9 +114,9 @@ const Char123LocaleChar125ArchiveChar123YearChar125Char123MonthChar125Char123Day
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/random-word': typeof RandomWordRoute
+  '/about': typeof AuthenticatedAboutRoute
+  '/random-word': typeof AuthenticatedRandomWordRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts': typeof PostsIndexRoute
@@ -125,9 +130,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/random-word': typeof RandomWordRoute
+  '/about': typeof AuthenticatedAboutRoute
+  '/random-word': typeof AuthenticatedRandomWordRoute
   '/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts': typeof PostsIndexRoute
@@ -142,10 +147,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/_settingsLayout': typeof SettingsLayoutRouteWithChildren
-  '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/random-word': typeof RandomWordRoute
+  '/_authenticated/about': typeof AuthenticatedAboutRoute
+  '/_authenticated/random-word': typeof AuthenticatedRandomWordRoute
   '/_settingsLayout/settings': typeof SettingsLayoutSettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/posts/': typeof PostsIndexRoute
@@ -161,8 +167,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
     | '/login'
+    | '/about'
     | '/random-word'
     | '/settings'
     | '/posts/$postId'
@@ -177,8 +183,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
     | '/login'
+    | '/about'
     | '/random-word'
     | '/settings'
     | '/posts/$postId'
@@ -193,10 +199,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/_settingsLayout'
-    | '/about'
     | '/login'
-    | '/random-word'
+    | '/_authenticated/about'
+    | '/_authenticated/random-word'
     | '/_settingsLayout/settings'
     | '/posts/$postId'
     | '/posts/'
@@ -211,10 +218,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   SettingsLayoutRoute: typeof SettingsLayoutRouteWithChildren
-  AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
-  RandomWordRoute: typeof RandomWordRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
   PostsIndexRoute: typeof PostsIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
@@ -225,13 +231,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/random-word': {
-      id: '/random-word'
-      path: '/random-word'
-      fullPath: '/random-word'
-      preLoaderRoute: typeof RandomWordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -239,18 +238,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_settingsLayout': {
       id: '/_settingsLayout'
       path: ''
       fullPath: ''
       preLoaderRoute: typeof SettingsLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -287,6 +286,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsLayoutSettingsRouteImport
       parentRoute: typeof SettingsLayoutRoute
+    }
+    '/_authenticated/random-word': {
+      id: '/_authenticated/random-word'
+      path: '/random-word'
+      fullPath: '/random-word'
+      preLoaderRoute: typeof AuthenticatedRandomWordRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/about': {
+      id: '/_authenticated/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AuthenticatedAboutRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
     '/posts_/$postId/edit': {
       id: '/posts_/$postId/edit'
@@ -333,6 +346,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedAboutRoute: typeof AuthenticatedAboutRoute
+  AuthenticatedRandomWordRoute: typeof AuthenticatedRandomWordRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAboutRoute: AuthenticatedAboutRoute,
+  AuthenticatedRandomWordRoute: AuthenticatedRandomWordRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 interface SettingsLayoutSettingsRouteChildren {
   SettingsLayoutSettingsPaymentRoute: typeof SettingsLayoutSettingsPaymentRoute
   SettingsLayoutSettingsProfileRoute: typeof SettingsLayoutSettingsProfileRoute
@@ -365,10 +392,9 @@ const SettingsLayoutRouteWithChildren = SettingsLayoutRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
   SettingsLayoutRoute: SettingsLayoutRouteWithChildren,
-  AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
-  RandomWordRoute: RandomWordRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   PostsIndexRoute: PostsIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,

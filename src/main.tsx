@@ -26,7 +26,7 @@ declare module "@tanstack/react-router" {
 }
 
 function App() {
-  const [user, setUser] = useState<User | null>({ id: "1", name: "Test" });
+  const [user, setUser] = useState<User | null>(null);
   async function login(user: User) {
     flushSync(() => {
       setUser(user);

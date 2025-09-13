@@ -8,7 +8,7 @@ const randomWordSearchParamsSchema = z.object({
 
 type LangType = z.infer<typeof randomWordSearchParamsSchema>["lang"];
 
-export const Route = createFileRoute("/random-word")({
+export const Route = createFileRoute("/_authenticated/random-word")({
   component: RouteComponent,
   validateSearch: zodValidator(randomWordSearchParamsSchema),
   preloadStaleTime: 5_000,
