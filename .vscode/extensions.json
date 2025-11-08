@@ -1,0 +1,40 @@
+{
+  "recommendations": [
+    "humao.rest-client",
+    "github.copilot",
+    "github.copilot-chat",
+    "pkief.material-icon-theme",
+    "mikestead.dotenv",
+    "bradlc.vscode-tailwindcss",
+    "chrmarti.regex",
+    "prisma.prisma",
+    "dracula-theme.theme-dracula",
+    "zhuangtongfa.material-theme",
+    "ritwickdey.liveserver",
+    "ms-vscode.live-server",
+    "ms-vscode.vscode-typescript-next",
+    "dsznajder.es7-react-js-snippets",
+    "ms-azuretools.vscode-docker",
+    "hediet.vscode-drawio",
+    "burkeholland.simple-react-snippets",
+    // biomejs
+    "biomejs.biome",
+    "davidanson.vscode-markdownlint",
+    // eslint & prettier
+    "editorconfig.editorconfig",
+    "sonarsource.sonarlint-vscode",
+    "stivo.tailwind-fold",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "foxundermoon.shell-format"
+  ],
+  "unwantedRecommendations": [
+    // // eslint y prettier ya los tengo en recomendaciones
+    // "editorconfig.editorconfig",
+    // "sonarsource.sonarlint-vscode",
+    // "stivo.tailwind-fold",
+    // "dbaeumer.vscode-eslint",
+    // "esbenp.prettier-vscode",
+    // "foxundermoon.shell-format"
+  ]
+}

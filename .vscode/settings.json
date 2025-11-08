@@ -1,0 +1,90 @@
+{
+  "typescript.experimental.useTsgo": true,
+  //"typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "files.watcherExclude": {
+    "**/routeTree.gen.ts": true
+  },
+  "search.exclude": {
+    "**/routeTree.gen.ts": true
+  },
+  "files.readonlyInclude": {
+    "**/routeTree.gen.ts": true
+  },
+  "[routeTree.gen.ts]": {
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "never",
+      "source.fixAll": "never"
+    }
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "explicit",
+    //"quickfix.biome": "explicit",  // deprecated
+    "source.organizeImports.biome": "explicit"
+    //"source.fixAll.eslint": "always"
+  },
+  "files.associations": {
+    "*.scss": "tailwindcss",
+    "*.css": "tailwindcss"
+  },
+  // set prettier as default formatter for json, ts, tsx, js, jsx, html, css
+  "[json][jsonc][typescript][typescriptreact][javascript][javascriptreact][html][css]": {
+    //"editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.formatOnSave": true
+    //"prettier.jsxSingleQuote": false,
+    //"prettier.singleQuote": true,
+    //"prettier.trailingComma": "es5"
+  },
+  "[dockerfile]": {
+    //"editor.defaultFormatter": "ms-azuretools.vscode-docker",
+    "editor.defaultFormatter": "ms-azuretools.vscode-containers",
+    "editor.formatOnSave": true
+  },
+  "[prisma]": {
+    "editor.defaultFormatter": "Prisma.prisma",
+    "editor.formatOnSave": true
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true
+  },
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "sql": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": true,
+  //"editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnSave": true,
+  "auto-close-tag.disableOnLanguage": ["typescript", "typescriptreact"],
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.classAttributes": ["classnames", "classNames", "className", "clsx"],
+  "tailwindCSS.experimental.classRegex": [
+    ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
+  ],
+  // ----------------------------
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.bracketPairsHorizontal": "active",
+  "editor.guides.highlightActiveIndentation": true,
+  "editor.guides.highlightActiveBracketPair": true,
+  // ----------------------------
+  // user setting.json mínimo - início
+  "window.zoomLevel": 1.2,
+  "workbench.sideBar.location": "left",
+  "workbench.tree.indent": 24,
+  "explorer.compactFolders": false,
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "Dracula Theme",
+  "editor.lineHeight": 24,
+  "editor.renderWhitespace": "boundary",
+  "editor.minimap.showSlider": "always"
+  // user setting.json mínimo - fim
+}
